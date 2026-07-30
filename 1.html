@@ -1,56 +1,202 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Prasad - vpkbiet</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Profile Card</title>
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      font-family: Arial, sans-serif;
       margin: 0;
-      padding: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
-      min-height: 100vh;
-      background: #f5f5f5;
+      background: linear-gradient(135deg, #0f172a, #1d4ed8, #38bdf8);
+      background-size: 200% 200%;
+      animation: bgMove 8s ease infinite;
+      padding: 20px;
     }
-    .container {
+
+    @keyframes bgMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .card {
+      width: 650px;
+      max-width: 96vw;
+      padding: 48px 42px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(248,251,255,0.96), rgba(231,240,255,0.95));
+      box-shadow: 14px 14px 30px rgba(0, 0, 0, 0.25),
+                  -12px -12px 24px rgba(255, 255, 255, 0.8),
+                  0 0 30px rgba(56, 189, 248, 0.25);
       text-align: center;
-      background: white;
-      padding: 40px;
-      border-radius: 12px;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
-    }
-    h1 {
-      margin: 0 0 10px;
-      color: #333;
-    }
-    p {
-      margin: 0;
-      color: #555;
-    }
-    .map-box {
-      margin-top: 20px;
-      border: 1px solid #ddd;
-      border-radius: 8px;
+      transform: none;
+      border: 1px solid rgba(255,255,255,0.7);
+      position: relative;
       overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
+
+    .card:hover {
+      transform: perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(-6px);
+      box-shadow: 18px 18px 35px rgba(0, 0, 0, 0.28),
+                  -14px -14px 28px rgba(255, 255, 255, 0.9),
+                  0 0 45px rgba(56, 189, 248, 0.35);
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      background: linear-gradient(120deg, rgba(56,189,248,0.3), rgba(255,255,255,0), rgba(29,78,216,0.25));
+      z-index: 0;
+      border-radius: inherit;
+      pointer-events: none;
+    }
+
+    .card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .avatar {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 38px;
+      font-weight: bold;
+      box-shadow: inset 0 0 10px rgba(255,255,255,0.6), 0 8px 20px rgba(37, 99, 235, 0.3);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      color: #0f172a;
+      font-size: 28px;
+      letter-spacing: 1px;
+    }
+
+    .intro {
+      margin: 0 0 16px;
+      color: #475569;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .college {
+      margin: 10px 0 14px;
+      color: #1d4ed8;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .info {
+      margin: 8px 0;
+      color: #334155;
+      font-size: 15px;
+    }
+
+    .label {
+      font-weight: bold;
+      color: #0f172a;
+    }
+
+    .skills {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid #cbd5e1;
+    }
+
+    .skills-title {
+      margin: 0 0 10px;
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .skill-list span {
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: white;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+
+    .location {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid #cbd5e1;
+    }
+
+    .map-box {
+      margin-top: 8px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+    }
+
     iframe {
       display: block;
       width: 100%;
-      height: 300px;
+      height: 140px;
       border: 0;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>Prasad</h1>
-    <p>Welcome to your webpage.</p>
-    <p>Location: Baramati</p>
-    <div class="map-box">
-      <iframe src="https://www.google.com/maps?q=Baramati&z=13&output=embed" allowfullscreen></iframe>
+  <div class="card">
+    <div class="avatar">P</div>
+    <h1>Hi, I am Prasad</h1>
+    <p class="intro">I’m a student passionate about web development, design, and building simple yet beautiful digital experiences.</p>
+    <p class="college"><span class="label">College:</span> Vidya Pratishthan's Kamalnayan Bajaj Institute of Engineering and Technology, Baramati</p>
+    <p class="info"><span class="label">Name:</span> Prasad Dipak Kadam</p>
+    <p class="info"><span class="label">Branch:</span> AIDS</p>
+    <p class="info"><span class="label">Email:</span> prasad.kadam.aids.2024@vpkbiet.org</p>
+    <p class="info"><span class="label">Roll No:</span> EN24107068</p>
+
+    <div class="skills">
+      <p class="skills-title">Skills</p>
+      <div class="skill-list">
+        <span>HTML</span>
+        <span>CSS</span>
+        <span>JavaScript</span>
+        <span>Git</span>
+        <span>Python</span>
+      </div>
+    </div>
+
+    <div class="location">
+      <p class="info"><span class="label">Location:</span> Baramati</p>
+      <div class="map-box">
+        <iframe src="https://www.google.com/maps?q=Baramati&z=12&output=embed" allowfullscreen></iframe>
+      </div>
     </div>
   </div>
 </body>
